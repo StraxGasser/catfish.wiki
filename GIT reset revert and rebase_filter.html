@@ -1,0 +1,356 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 12 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	line-height:115%;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+h1
+	{mso-style-link:"Überschrift 1 Zchn";
+	margin-top:24.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Cambria","serif";
+	color:#365F91;}
+h2
+	{mso-style-link:"Überschrift 2 Zchn";
+	margin-top:10.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:13.0pt;
+	font-family:"Cambria","serif";
+	color:#4F81BD;}
+h3
+	{mso-style-link:"Überschrift 3 Zchn";
+	margin-top:10.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:11.0pt;
+	font-family:"Cambria","serif";
+	color:#4F81BD;}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-link:"Sprechblasentext Zchn";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:8.0pt;
+	font-family:"Tahoma","sans-serif";}
+span.berschrift1Zchn
+	{mso-style-name:"Überschrift 1 Zchn";
+	mso-style-link:"Überschrift 1";
+	font-family:"Cambria","serif";
+	color:#365F91;
+	font-weight:bold;}
+span.SprechblasentextZchn
+	{mso-style-name:"Sprechblasentext Zchn";
+	mso-style-link:Sprechblasentext;
+	font-family:"Tahoma","sans-serif";}
+span.berschrift2Zchn
+	{mso-style-name:"Überschrift 2 Zchn";
+	mso-style-link:"Überschrift 2";
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-weight:bold;}
+span.berschrift3Zchn
+	{mso-style-name:"Überschrift 3 Zchn";
+	mso-style-link:"Überschrift 3";
+	font-family:"Cambria","serif";
+	color:#4F81BD;
+	font-weight:bold;}
+.MsoPapDefault
+	{margin-bottom:10.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:70.85pt 70.85pt 2.0cm 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=DE>
+
+<div class=WordSection1>
+
+<h1><span lang=EN-US>GIT Undo, Redo &amp; Rebase your Git history</span></h1>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<p class=MsoNormal style='border:none;padding:0cm'><span lang=EN-US>&nbsp;</span></p>
+
+</div>
+
+<p class=MsoNormal><span lang=EN-US>Github.com/githubteacher/free-class-05-16/</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Topics to be reviewed:</span></p>
+
+<p class=MsoNormal><span lang=EN-US>*Reset    deleting commits</span></p>
+
+<p class=MsoNormal style='text-indent:35.4pt'><span lang=EN-US>* --hard</span></p>
+
+<p class=MsoNormal style='text-indent:35.4pt'><span lang=EN-US>* --soft</span></p>
+
+<p class=MsoNormal style='text-indent:35.4pt'><span lang=EN-US>* --mixed</span></p>
+
+<p class=MsoNormal><span lang=EN-US>*Reflog</span></p>
+
+<p class=MsoNormal><span lang=EN-US>                How to recover changes
+after changing “history”</span></p>
+
+<p class=MsoNormal><span lang=EN-US>*Revert</span></p>
+
+<p class=MsoNormal><span lang=EN-US>                Undo commits by applying reversing
+changes</span></p>
+
+<p class=MsoNormal><span lang=EN-US>*Rebase</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<p class=MsoNormal style='border:none;padding:0cm'><span lang=EN-US>&nbsp;</span></p>
+
+</div>
+
+<h2><span lang=EN-US>GIT commit –amend</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>Let’s do some changes an commit them.</span></p>
+
+<p class=MsoNormal><img width=433 height=95 id="Bild 1"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image001.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Made a commit but I am not happy with the commit
+message.  Here’s how to change an existing commit message.</span></p>
+
+<p class=MsoNormal><img width=428 height=108 id="Bild 7"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image002.jpg"></p>
+
+<h2><span lang=EN-US>&nbsp;</span></h2>
+
+<h2><span lang=EN-US>“Undo” a commit using git reset</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>Situation:  undo commits from the history,
+but not lose the changes made to the files.  </span></p>
+
+<p class=MsoNormal><span lang=EN-US>How to undo a local commit?</span></p>
+
+<p class=MsoNormal><span lang=EN-US>git log –oneline</span></p>
+
+<p class=MsoNormal><img width=354 height=88 id="Bild 10"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image003.jpg"></p>
+
+<p class=MsoNormal><b><span lang=EN-US>git reset &lt;commit&gt; </span></b></p>
+
+<p class=MsoNormal><img width=209 height=78 id="Bild 13"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image004.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>This corresponds to the third form of reset
+listed on the man page, which sets the current branch head (HEAD) to &lt;commit&gt;.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>After reset the commits in the log are
+gone, but the working directory has not changed.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>git log –oneline</span></p>
+
+<p class=MsoNormal><img width=349 height=68 id="Bild 16"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image005.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Git status</span></p>
+
+<p class=MsoNormal><img width=554 height=137 id="Bild 19"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image006.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>You may reset several commits and may re-commit
+all changes at once in a single commit.</span></p>
+
+<h3><span lang=EN-US>Git reset --hard</span></h3>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Situation: Local commits and changes in the
+working directory. </span></p>
+
+<p class=MsoNormal><span lang=EN-US>How to throw away all local commits and
+changes and reset the local repository to the state of the origin repository?</span></p>
+
+<p class=MsoNormal><img width=350 height=65 id="Bild 22"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image007.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<h2><span lang=EN-US>Git reflog</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Situation: Commits were reset –hard. So the
+work removed from the log and your working directory.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Git log --all --decorate –online</span></p>
+
+<p class=MsoNormal><img width=457 height=96 id="Bild 25"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image008.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Git reset –hard</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Now, the two topmost commits are remove
+from the history:</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Git log --all --decorate –online</span></p>
+
+<p class=MsoNormal><img width=546 height=65 id="Bild 28"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image009.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>But the reflow shows what was done:</span></p>
+
+<p class=MsoNormal><b><span lang=EN-US>Git reflog</span></b></p>
+
+<p class=MsoNormal><img width=564 height=154 id="Bild 31"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image010.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<h2><span lang=EN-US>When not to use reset</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>Never reset a commits which are on a remote
+repository.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Situation:  The changes introduced by the
+last commit should not be in the remote repository.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Git log --online --decorate</span></p>
+
+<p class=MsoNormal><img width=514 height=84 id="Bild 34"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image011.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Reason: Other developers get problems when
+finding a commit their work is potentially based on has been removed.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<h2><span lang=EN-US>Git revert</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>Reverts the effects of commits by doing the
+inverse to the commits changes.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Situation: The effects of some commits
+should be reverted from HEAD, such as if they were never made. The commits are
+on a remote repository, so you cannot use git reset.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><b><span lang=EN-US>Git revert &lt;commit ref&gt;</span></b></p>
+
+<p class=MsoNormal><img width=475 height=184 id="Bild 37"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image012.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Revert Creates a new commit and presents an
+editor of a auto generated commit message.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Notice, the commit to be reverted  49b368c is
+not touched, but the new commit created by git revert makes it appear it had never
+happened.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<h2><span lang=EN-US>Git rebase</span></h2>
+
+<p class=MsoNormal><span lang=EN-US>(Forward-port local commits to the updated
+upstream head.  Rebase can be used to rebase the branch-point.)</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Intention here: Re-write or overwrite the
+local history that has not yet been shared with others.  Use the symbolic name origin/master
+to refer to the reference point to where the local changes start.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Situation:</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Several individual commits of files
+featuresx.txt have been made locally. Origin is at cec5805, so the local branch
+is seven commits ahead.</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Git log --oneline</span></p>
+
+<p class=MsoNormal><img width=351 height=187 id="Bild 40"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image013.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><span lang=EN-US>&nbsp;</span></p>
+
+<p class=MsoNormal><b><span lang=EN-US>git rebase –i  origin/master</span></b></p>
+
+<p class=MsoNormal><span lang=EN-US>The current branch is reset to
+&lt;upstream&gt;.  This has the exact same effect as git reset --hard
+&lt;upstream&gt;. </span></p>
+
+<p class=MsoNormal><span lang=EN-US>The commits that were previously saved into
+the temporary area are then reapplied to the current branch, one by one, in
+order. </span></p>
+
+<p class=MsoNormal><span lang=EN-US>The –i option is for interactively choosing
+the commits to be re-applied. A text file is shown listing the commits allowing
+annotating every commit with one of the following commands.</span></p>
+
+<p class=MsoNormal><img width=471 height=170 id="Bild 43"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image014.jpg"></p>
+
+<p class=MsoNormal><img width=364 height=29 id="Bild 46"
+src="GIT%20reset%20revert%20and%20rebase_filter-Dateien/image015.jpg"></p>
+
+<p class=MsoNormal><span lang=EN-US>Command <b>squash</b> collapses all marked
+commits into one.</span></p>
+
+</div>
+
+</body>
+
+</html>
