@@ -15,3 +15,6 @@
 
 Let’s do some changes an commit them.
 ![images/image001.jpg](images/image001.jpg)
+
+Made a commit but I am not happy with the commit message.  Here’s how to change an existing commit message.
+![images/image002.jpg](image002.jpg)
