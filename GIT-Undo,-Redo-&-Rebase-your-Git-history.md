@@ -24,7 +24,7 @@ Made a commit but I am not happy with the commit message.  Here’s how to chang
 >Situation:  undo commits from the history, but not lose the changes made to the files.
 How to undo a local commit?
 
-'git log –oneline'
+'git log –oneline'<br>
 ![images/image003.jpg](images/image003.jpg)
 
 **git reset <commit>**
