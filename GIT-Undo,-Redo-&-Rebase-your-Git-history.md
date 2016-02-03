@@ -45,6 +45,31 @@ You may reset several commits and may re-commit all changes at once in a single 
 
 ##Git reset --hard
 
-Situation: Local commits and changes in the working directory.
+>Situation: Local commits and changes in the working directory.
+
 How to throw away all local commits and changes and reset the local repository to the state of the origin repository?
 <br>![images/image007.jpg](images/image007.jpg)
+
+##When not to use reset
+
+Never reset commits which are on a remote repository.
+
+>Situation:  The changes introduced by the last commit should not be in the remote repository.
+
+`Git log --online --decorate`
+<br>![images/image008.jpg](images/image008.jpg)
+
+>Reason: Other developers get problems when finding a commit their work is potentially based on has been removed.
+
+#Git revert
+
+Reverts the effects of commits by doing the inverse to the commits changes.
+
+>Situation: The effects of some commits should be reverted from HEAD, such as if they were never made. The commits are on a remote repository, so you cannot use git reset.
+
+`Git revert <commit ref>`
+<br>![images/image009.jpg](images/image009.jpg)
+
+Revert Creates a new commit and presents an editor of a auto generated commit message.
+
+Notice, the commit to be reverted  `49b368c` is not touched, but the new commit created by git revert makes it appear it had never happened.
