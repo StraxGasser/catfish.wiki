@@ -28,4 +28,5 @@ How to undo a local commit?
 ![images/image003.jpg](images/image003.jpg)
 
 **git reset <commit>**
+
 ![images/image004.jpg](images/image004.jpg)
