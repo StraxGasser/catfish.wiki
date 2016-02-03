@@ -50,6 +50,26 @@ You may reset several commits and may re-commit all changes at once in a single 
 How to throw away all local commits and changes and reset the local repository to the state of the origin repository?
 <br>![images/image007.jpg](images/image007.jpg)
 
+
+##Git reflog
+
+>Situation: Commits were reset –hard. So the work removed from the log and your working directory.
+
+`Git log --all --decorate –online`
+<br>![images/image008.jpg](images/image008.jpg)
+
+Do a `Git reset –hard`.
+
+Now, the two topmost commits are removed from the history:
+
+`Git log --all --decorate –online`
+<br>![images/image009.jpg](images/image009.jpg)
+
+But the reflow shows what was done:
+
+**`Git reflog`**
+<br>![images/image010.jpg](images/image010.jpg)
+
 ##When not to use reset
 
 Never reset commits which are on a remote repository.
@@ -57,18 +77,18 @@ Never reset commits which are on a remote repository.
 >Situation:  The changes introduced by the last commit should not be in the remote repository.
 
 `Git log --online --decorate`
-<br>![images/image008.jpg](images/image008.jpg)
+<br>![images/image011.jpg](images/image011.jpg)
 
 >Reason: Other developers get problems when finding a commit their work is potentially based on has been removed.
 
-#Git revert
+##Git revert
 
 Reverts the effects of commits by doing the inverse to the commits changes.
 
 >Situation: The effects of some commits should be reverted from HEAD, such as if they were never made. The commits are on a remote repository, so you cannot use git reset.
 
-`Git revert <commit ref>`
-<br>![images/image009.jpg](images/image009.jpg)
+**`Git revert <commit ref>`**
+<br>![images/image012.jpg](images/image012.jpg)
 
 Revert Creates a new commit and presents an editor of a auto generated commit message.
 
@@ -84,15 +104,16 @@ Notice, the commit to be reverted  `49b368c` is not touched, but the new commit 
 Several individual commits of files featuresx.txt have been made locally. Origin is at cec5805, so the local branch is seven commits ahead.
 
 `Git log --oneline`
-<br>![images/image010.jpg](images/image010.jpg)
+<br>![images/image013.jpg](images/image013.jpg)
 
-`git rebase –i  origin/master`
+**`git rebase –i  origin/master`**
 
 The current branch is reset to `<upstream>`.  This has the exact same effect as git `reset --hard <upstream>`.
 
 The commits that were previously saved into the temporary area are then reapplied to the current branch, one by one, in order.
 
 The –i option is for interactively choosing the commits to be re-applied. A text file is shown listing the commits allowing annotating every commit with one of the following commands.
-<br>![images/image011.jpg](images/image011.jpg)
-<br>![images/image012.jpg](images/image012.jpg)
+<br>![images/image011.jpg](images/image014.jpg)
+<br>![images/image012.jpg](images/image015.jpg)
+
 Command squash collapses all marked commits into one.
