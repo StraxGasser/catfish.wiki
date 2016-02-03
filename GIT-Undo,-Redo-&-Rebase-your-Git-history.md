@@ -73,3 +73,26 @@ Reverts the effects of commits by doing the inverse to the commits changes.
 Revert Creates a new commit and presents an editor of a auto generated commit message.
 
 Notice, the commit to be reverted  `49b368c` is not touched, but the new commit created by git revert makes it appear it had never happened.
+
+
+##Git rebase
+(Forward-port local commits to the updated upstream head.  Rebase can be used to rebase the branch-point.)
+
+>Intention here: Re-write or overwrite the local history that has not yet been shared with others.  Use the symbolic name origin/master to refer to the reference point to where the local changes start.
+    
+>Situation:
+Several individual commits of files featuresx.txt have been made locally. Origin is at cec5805, so the local branch is seven commits ahead.
+
+`Git log --oneline`
+<br>![images/image010.jpg](images/image010.jpg)
+
+`git rebase –i  origin/master`
+
+The current branch is reset to `<upstream>`.  This has the exact same effect as git `reset --hard <upstream>`.
+
+The commits that were previously saved into the temporary area are then reapplied to the current branch, one by one, in order.
+
+The –i option is for interactively choosing the commits to be re-applied. A text file is shown listing the commits allowing annotating every commit with one of the following commands.
+<br>![images/image011.jpg](images/image011.jpg)
+<br>![images/image012.jpg](images/image012.jpg)
+Command squash collapses all marked commits into one.
