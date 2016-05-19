@@ -65,7 +65,7 @@ Now, the two topmost commits are removed from the history:
 `Git log --all --decorate –online`
 <br>![images/image009.jpg](images/image009.jpg)
 
-But the reflow shows what was done:
+But the reflog shows what was done:
 
 **`Git reflog`**
 <br>![images/image010.jpg](images/image010.jpg)
