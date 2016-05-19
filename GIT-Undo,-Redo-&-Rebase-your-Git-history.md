@@ -53,7 +53,7 @@ How to throw away all local commits and changes and reset the local repository t
 
 ##Git reflog
 
->Situation: Commits were reset –hard. So the work removed from the log and your working directory.
+>Situation: Commits were reset –hard. So the work is removed from the log and your working directory.
 
 `Git log --all --decorate –online`
 <br>![images/image008.jpg](images/image008.jpg)
