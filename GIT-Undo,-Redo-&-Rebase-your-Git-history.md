@@ -84,6 +84,7 @@ Never reset commits which are on a remote repository.
 ##Git revert
 
 Reverts the effects of commits by doing the inverse to the commits changes.
+Revert does that by creating new commits and does not manipulate the history.
 
 >Situation: The effects of some commits should be reverted from HEAD, such as if they were never made. The commits are on a remote repository, so you cannot use git reset.
 
